@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeyondClassroom — How It Works</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Beyond<span>Classroom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="tech-stack.html">Tech Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap pb-16">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <p class="section-tag">User Flow</p>
+    <h1 class="section-title" style="font-size:2rem;">How It Works</h1>
+    <p class="section-desc">
+      From signing up to reading your personalized AI matches — here is every step in the pipeline.
+    </p>
+  </div>
+
+  <!-- Main steps -->
+  <div class="space-y mb-6">
+
+    <div class="step-card">
+      <div class="step-badge">1</div>
+      <div class="step-body">
+        <div class="step-tag">Auth</div>
+        <h3>Register &amp; Sign In</h3>
+        <p>
+          Students create an account with email and password via <strong>Supabase Auth</strong>.
+          On login, the backend signs a <strong>JWT token</strong> (7-day expiry) that carries
+          the user ID, email, and admin flag. All subsequent API calls use this token in the
+          <code>Authorization: Bearer</code> header.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-badge">2</div>
+      <div class="step-body">
+        <div class="step-tag">Profile</div>
+        <h3>Build Your Profile</h3>
+        <p>
+          Students pick from <strong>45+ skill tags</strong> (JavaScript, React, Python, Docker,
+          Machine Learning…) and <strong>32+ interest domains</strong> (Healthcare, Fintech,
+          Gaming, Open Source, AI/ML…). They also set their experience level (beginner /
+          intermediate / advanced) and weekly availability. This profile is saved to
+          <strong>Supabase PostgreSQL</strong> and used as the input for AI matching.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-badge">3</div>
+      <div class="step-body">
+        <div class="step-tag">Trigger</div>
+        <h3>Click "Find My Projects"</h3>
+        <p>
+          The student clicks the button on the Results page. The frontend sends a
+          <code>POST /match</code> request to the Express backend. The backend fetches
+          the student's profile from Supabase and starts the AI pipeline. A game-style
+          loading screen shows real-time step progress while the pipeline runs.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-badge">4</div>
+      <div class="step-body">
+        <div class="step-tag">Embedding</div>
+        <h3>Profile → Vector (OpenAI)</h3>
+        <p>
+          The backend concatenates the student's skills, interests, experience, and availability
+          into a text string and sends it to <strong>OpenAI's <code>text-embedding-3-small</code></strong> model.
+          This returns a <strong>1536-dimension vector</strong> — a mathematical representation of
+          the student's entire profile in high-dimensional space.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-badge">5</div>
+      <div class="step-body">
+        <div class="step-tag">Vector Search</div>
+        <h3>Top 5 Matches (Pinecone)</h3>
+        <p>
+          The profile vector is used to query <strong>Pinecone</strong>, a vector database that
+          stores embeddings for all 105+ projects. Pinecone computes
+          <strong>cosine similarity</strong> between the profile vector and every project vector,
+          then returns the 5 closest matches ranked by similarity score. This is what makes
+          matching fast and semantically aware — not just keyword matching.
+        </p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-badge">6</div>
+      <div class="step-body">
+        <div class="step-tag">AI Explanation</div>
+        <h3>Personalized Explanations (Claude)</h3>
+        <p>
+          The top 5 candidate projects are passed to <strong>Claude <code>claude-sonnet-4-20250514</code></strong>
+          along with the student's full profile. Claude writes 2–3 sentences per project explaining
+          specifically why it fits this student — mentioning their actual skills by name and being
+          encouraging. The response is parsed from JSON and returned to the frontend.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Results section -->
+  <div class="card mb-6">
+    <p class="section-tag">Results Page</p>
+    <h2 class="section-title">After Matching</h2>
+    <p style="font-size:0.92rem;color:var(--slate-500);margin-bottom:1rem;line-height:1.7;">
+      Students see 5 ranked project cards, each showing the similarity score, project description,
+      required skills, source (GitHub / HN / Static), and Claude's personalized explanation.
+      Filters let students narrow by complexity (beginner / intermediate / advanced) or source.
+    </p>
+    <div class="grid-3">
+      <div class="highlight-box">
+        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Bookmark</p>
+        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Save matches to review later from the Saved Projects page.</p>
+      </div>
+      <div class="highlight-box">
+        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Apply</p>
+        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Express interest with one click — tracked in the Applications page.</p>
+      </div>
+      <div class="highlight-box">
+        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Re-run</p>
+        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Update your profile skills and re-run matching to get fresh results.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin flow -->
+  <div class="card">
+    <p class="section-tag">Admin System</p>
+    <h2 class="section-title">Admin Capabilities</h2>
+    <p style="font-size:0.92rem;color:var(--slate-500);margin-bottom:1rem;line-height:1.7;">
+      Admin users (set via Supabase <code>app_metadata.is_admin</code>) have access to a protected
+      admin dashboard with two additional capabilities.
+    </p>
+    <div class="space-y">
+      <div class="step-card">
+        <div class="step-badge" style="background:#6d28d9;">↺</div>
+        <div class="step-body">
+          <h3>Refresh Project Index</h3>
+          <p>
+            Triggers <code>POST /admin/refresh-index</code>. The backend re-fetches GitHub repos
+            and HackerNews posts, re-embeds all projects with OpenAI, and re-upserts the full
+            vector set into Pinecone. Ensures the database always reflects current opportunities.
+          </p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge" style="background:#6d28d9;">+</div>
+        <div class="step-body">
+          <h3>Submit a New Project</h3>
+          <p>
+            Admins fill a form with title, description, URL, required skills, category, source,
+            and complexity. The backend saves the project to Supabase and immediately embeds
+            it into Pinecone so it is searchable by students right away.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" id="btn-prev" class="nav-btn">&#8592; Overview</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+      <div id="page-dots" class="page-dots"></div>
+      <span id="page-label" class="page-label"></span>
+    </div>
+    <a href="architecture.html" id="btn-next" class="nav-btn">Architecture &#8594;</a>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>
