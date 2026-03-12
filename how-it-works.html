@@ -4,14 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeyondClassroom — How It Works</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Analogy banner */
+    .analogy {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      background: linear-gradient(135deg, var(--teal-pale), rgba(255,255,255,.5));
+      border: 1px solid var(--teal-soft); border-radius: 1.125rem;
+      padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+    }
+    .analogy-icon { font-size: 2.25rem; flex-shrink: 0; }
+    .analogy h3   { font-size: 1rem; font-weight: 700; color: var(--teal-deep); margin-bottom: .3rem; }
+    .analogy p    { font-size: .875rem; color: var(--slate-600); line-height: 1.7; }
+
+    /* Fingerprint vis */
+    .fp-vis { display: flex; gap: 3px; align-items: flex-end; height: 36px; margin-top: .75rem; }
+    .fp-b {
+      width: 5px; border-radius: 2px;
+      background: linear-gradient(180deg, var(--teal), var(--teal-dark));
+      animation: fpAnim 1.6s ease-in-out infinite;
+    }
+    @keyframes fpAnim { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(.25)} }
+
+    /* Pinecone search vis */
+    .search-vis {
+      margin-top: .875rem; position: relative;
+      height: 56px; background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: .75rem; overflow: hidden;
+    }
+    .search-beam {
+      position: absolute; left: 0; top: 0; height: 100%; width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(20,184,166,.15), rgba(20,184,166,.35), rgba(20,184,166,.15), transparent);
+      animation: beamScan 2.2s ease-in-out infinite;
+    }
+    @keyframes beamScan { 0%{left:-30%} 100%{left:100%} }
+    .search-dots {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: space-around; padding: 0 1rem;
+    }
+    .sdot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--slate-300);
+      transition: background .3s, transform .3s;
+    }
+    .sdot.hit { background: var(--teal); transform: scale(1.5); box-shadow: 0 0 8px rgba(20,184,166,.5); }
+
+    /* Claude typewriter */
+    .claude-out {
+      margin-top: .875rem; padding: .875rem 1rem;
+      background: #fdf4ff; border: 1px solid #f0abfc; border-radius: .75rem;
+      font-size: .8rem; color: #701a75; line-height: 1.65;
+      position: relative; overflow: hidden;
+    }
+    .claude-cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: #c026d3; margin-left: 2px; vertical-align: text-bottom;
+      animation: blink .8s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  </style>
 </head>
 <body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
 
-<!-- Navbar -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Beyond<span>Classroom</span></a>
+    <a href="index.html" class="nav-logo"><img src="branding.png" alt="BeyondClassroom" /></a>
     <ul class="nav-links">
       <li><a href="index.html">Overview</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
@@ -21,181 +80,207 @@
   </div>
 </nav>
 
-<div class="page-wrap pb-16">
+<div class="page-wrap pb-20">
 
-  <!-- Header -->
-  <div class="mb-6">
-    <p class="section-tag">User Flow</p>
-    <h1 class="section-title" style="font-size:2rem;">How It Works</h1>
-    <p class="section-desc">
-      From signing up to reading your personalized AI matches — here is every step in the pipeline.
-    </p>
+  <div class="mb-6 reveal" style="padding-top:2rem;">
+    <p class="section-tag">User Journey</p>
+    <h1 class="section-title" style="font-size:2.1rem;">How It Works</h1>
+    <p class="section-desc">Six steps. Two AI models. One result: the right project for you.</p>
   </div>
 
-  <!-- Main steps -->
-  <div class="space-y mb-6">
-
-    <div class="step-card">
-      <div class="step-badge">1</div>
-      <div class="step-body">
-        <div class="step-tag">Auth</div>
-        <h3>Register &amp; Sign In</h3>
-        <p>
-          Students create an account with email and password via <strong>Supabase Auth</strong>.
-          On login, the backend signs a <strong>JWT token</strong> (7-day expiry) that carries
-          the user ID, email, and admin flag. All subsequent API calls use this token in the
-          <code>Authorization: Bearer</code> header.
-        </p>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-badge">2</div>
-      <div class="step-body">
-        <div class="step-tag">Profile</div>
-        <h3>Build Your Profile</h3>
-        <p>
-          Students pick from <strong>45+ skill tags</strong> (JavaScript, React, Python, Docker,
-          Machine Learning…) and <strong>32+ interest domains</strong> (Healthcare, Fintech,
-          Gaming, Open Source, AI/ML…). They also set their experience level (beginner /
-          intermediate / advanced) and weekly availability. This profile is saved to
-          <strong>Supabase PostgreSQL</strong> and used as the input for AI matching.
-        </p>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-badge">3</div>
-      <div class="step-body">
-        <div class="step-tag">Trigger</div>
-        <h3>Click "Find My Projects"</h3>
-        <p>
-          The student clicks the button on the Results page. The frontend sends a
-          <code>POST /match</code> request to the Express backend. The backend fetches
-          the student's profile from Supabase and starts the AI pipeline. A game-style
-          loading screen shows real-time step progress while the pipeline runs.
-        </p>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-badge">4</div>
-      <div class="step-body">
-        <div class="step-tag">Embedding</div>
-        <h3>Profile → Vector (OpenAI)</h3>
-        <p>
-          The backend concatenates the student's skills, interests, experience, and availability
-          into a text string and sends it to <strong>OpenAI's <code>text-embedding-3-small</code></strong> model.
-          This returns a <strong>1536-dimension vector</strong> — a mathematical representation of
-          the student's entire profile in high-dimensional space.
-        </p>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-badge">5</div>
-      <div class="step-body">
-        <div class="step-tag">Vector Search</div>
-        <h3>Top 5 Matches (Pinecone)</h3>
-        <p>
-          The profile vector is used to query <strong>Pinecone</strong>, a vector database that
-          stores embeddings for all 105+ projects. Pinecone computes
-          <strong>cosine similarity</strong> between the profile vector and every project vector,
-          then returns the 5 closest matches ranked by similarity score. This is what makes
-          matching fast and semantically aware — not just keyword matching.
-        </p>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-badge">6</div>
-      <div class="step-body">
-        <div class="step-tag">AI Explanation</div>
-        <h3>Personalized Explanations (Claude)</h3>
-        <p>
-          The top 5 candidate projects are passed to <strong>Claude <code>claude-sonnet-4-20250514</code></strong>
-          along with the student's full profile. Claude writes 2–3 sentences per project explaining
-          specifically why it fits this student — mentioning their actual skills by name and being
-          encouraging. The response is parsed from JSON and returned to the frontend.
-        </p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Results section -->
-  <div class="card mb-6">
-    <p class="section-tag">Results Page</p>
-    <h2 class="section-title">After Matching</h2>
-    <p style="font-size:0.92rem;color:var(--slate-500);margin-bottom:1rem;line-height:1.7;">
-      Students see 5 ranked project cards, each showing the similarity score, project description,
-      required skills, source (GitHub / HN / Static), and Claude's personalized explanation.
-      Filters let students narrow by complexity (beginner / intermediate / advanced) or source.
-    </p>
-    <div class="grid-3">
-      <div class="highlight-box">
-        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Bookmark</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Save matches to review later from the Saved Projects page.</p>
-      </div>
-      <div class="highlight-box">
-        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Apply</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Express interest with one click — tracked in the Applications page.</p>
-      </div>
-      <div class="highlight-box">
-        <p style="font-size:0.78rem;font-weight:700;color:var(--teal-700);">Re-run</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);margin-top:0.25rem;">Update your profile skills and re-run matching to get fresh results.</p>
-      </div>
+  <!-- Analogy -->
+  <div class="analogy reveal">
+    <div class="analogy-icon">🎯</div>
+    <div>
+      <h3>Think of it like a dating app — for students and projects</h3>
+      <p>A dating app builds your preference profile and finds compatible matches using patterns in your answers. BeyondClassroom does the same: it builds an AI fingerprint of your skills and interests, then finds the 5 projects with the most similar fingerprints — explained in plain English by Claude AI.</p>
     </div>
   </div>
 
-  <!-- Admin flow -->
-  <div class="card">
-    <p class="section-tag">Admin System</p>
-    <h2 class="section-title">Admin Capabilities</h2>
-    <p style="font-size:0.92rem;color:var(--slate-500);margin-bottom:1rem;line-height:1.7;">
-      Admin users (set via Supabase <code>app_metadata.is_admin</code>) have access to a protected
-      admin dashboard with two additional capabilities.
-    </p>
-    <div class="space-y">
-      <div class="step-card">
-        <div class="step-badge" style="background:#6d28d9;">↺</div>
-        <div class="step-body">
-          <h3>Refresh Project Index</h3>
-          <p>
-            Triggers <code>POST /admin/refresh-index</code>. The backend re-fetches GitHub repos
-            and HackerNews posts, re-embeds all projects with OpenAI, and re-upserts the full
-            vector set into Pinecone. Ensures the database always reflects current opportunities.
-          </p>
+  <!-- ── Pipeline visual ── -->
+  <div class="pipeline reveal">
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">1</div>
+        <div class="pipe-line"></div>
+      </div>
+      <div class="pipe-body">
+        <div class="pipe-tag">Sign Up</div>
+        <h3>Create your account</h3>
+        <p>Register with email and password. You get a secure login token — like a wristband at an event that proves who you are for every request you make.</p>
+        <!-- Visual: account created indicator -->
+        <div style="display:flex;align-items:center;gap:.625rem;margin-top:.75rem;padding:.625rem 1rem;background:var(--teal-pale);border:1px solid var(--teal-soft);border-radius:.75rem;width:fit-content;">
+          <span class="live-dot"></span>
+          <span style="font-size:.78rem;font-weight:600;color:var(--teal-deep);">Account secured by Supabase Auth</span>
         </div>
       </div>
-      <div class="step-card">
-        <div class="step-badge" style="background:#6d28d9;">+</div>
-        <div class="step-body">
-          <h3>Submit a New Project</h3>
-          <p>
-            Admins fill a form with title, description, URL, required skills, category, source,
-            and complexity. The backend saves the project to Supabase and immediately embeds
-            it into Pinecone so it is searchable by students right away.
-          </p>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">2</div>
+        <div class="pipe-line"></div>
+      </div>
+      <div class="pipe-body">
+        <div class="pipe-tag">Profile</div>
+        <h3>Tell us what you know and love</h3>
+        <p>Pick from 45+ skill tags and 32+ interest domains. Set your experience level and weekly hours. The more you fill in, the sharper your matches — just like a better dating profile gets better matches.</p>
+        <!-- Visual: skill chips -->
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;">
+          <span style="font-size:.72rem;font-weight:600;background:var(--teal);color:white;padding:.2rem .6rem;border-radius:999px;">React</span>
+          <span style="font-size:.72rem;font-weight:600;background:var(--teal);color:white;padding:.2rem .6rem;border-radius:999px;">Python</span>
+          <span style="font-size:.72rem;font-weight:600;background:var(--teal);color:white;padding:.2rem .6rem;border-radius:999px;">Healthcare</span>
+          <span style="font-size:.72rem;font-weight:600;background:var(--teal);color:white;padding:.2rem .6rem;border-radius:999px;">Open Source</span>
+          <span style="font-size:.72rem;font-weight:600;background:var(--slate-200);color:var(--slate-600);padding:.2rem .6rem;border-radius:999px;">+ 40 more</span>
         </div>
+      </div>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">3</div>
+        <div class="pipe-line"></div>
+      </div>
+      <div class="pipe-body">
+        <div class="pipe-tag">Trigger</div>
+        <h3>Hit "Find My Projects"</h3>
+        <p>One click sends your profile to the backend, which kicks off the AI pipeline. A game-style loading screen shows you four stages updating in real time — so you always know what's happening.</p>
+        <!-- Visual: loading stages -->
+        <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.75rem;">
+          <div style="display:flex;align-items:center;gap:.625rem;">
+            <div style="width:1.1rem;height:1.1rem;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:white;font-weight:800;">✓</div>
+            <span style="font-size:.78rem;color:var(--teal-dark);font-weight:600;">Profile loaded</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.625rem;">
+            <div style="width:1.1rem;height:1.1rem;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:white;font-weight:800;">✓</div>
+            <span style="font-size:.78rem;color:var(--teal-dark);font-weight:600;">Scanning vector database</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.625rem;">
+            <div style="width:1.1rem;height:1.1rem;border-radius:50%;background:var(--slate-300);display:flex;align-items:center;justify-content:center;"><div style="width:.45rem;height:.45rem;border-radius:50%;background:white;animation:ping .8s ease-in-out infinite;"></div></div>
+            <span style="font-size:.78rem;color:var(--slate-500);">Running AI matcher...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">4</div>
+        <div class="pipe-line"></div>
+      </div>
+      <div class="pipe-body">
+        <div class="pipe-tag">OpenAI</div>
+        <h3>Your profile becomes a fingerprint</h3>
+        <p>OpenAI converts your skills and interests into 1,536 numbers — your "AI fingerprint." Think of it as placing you on a map where every skill and interest lands you in a specific spot. Projects are plotted on the same map when they're indexed.</p>
+        <!-- Visual: fingerprint bars -->
+        <div class="fp-vis">
+          <div class="fp-b" style="height:60%;animation-delay:.0s"></div>
+          <div class="fp-b" style="height:90%;animation-delay:.1s"></div>
+          <div class="fp-b" style="height:40%;animation-delay:.15s"></div>
+          <div class="fp-b" style="height:75%;animation-delay:.2s"></div>
+          <div class="fp-b" style="height:55%;animation-delay:.08s"></div>
+          <div class="fp-b" style="height:85%;animation-delay:.25s"></div>
+          <div class="fp-b" style="height:30%;animation-delay:.05s"></div>
+          <div class="fp-b" style="height:70%;animation-delay:.18s"></div>
+          <div class="fp-b" style="height:95%;animation-delay:.12s"></div>
+          <div class="fp-b" style="height:45%;animation-delay:.22s"></div>
+          <div class="fp-b" style="height:65%;animation-delay:.07s"></div>
+          <div class="fp-b" style="height:80%;animation-delay:.3s"></div>
+          <div class="fp-b" style="height:50%;animation-delay:.14s"></div>
+          <div class="fp-b" style="height:100%;animation-delay:.09s"></div>
+          <div class="fp-b" style="height:35%;animation-delay:.27s"></div>
+          <div class="fp-b" style="height:72%;animation-delay:.16s"></div>
+        </div>
+        <p style="font-size:.72rem;color:var(--slate-400);margin-top:.35rem;">↑ Animated AI fingerprint (1,536 dimensions compressed into a visual)</p>
+      </div>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">5</div>
+        <div class="pipe-line"></div>
+      </div>
+      <div class="pipe-body">
+        <div class="pipe-tag">Pinecone</div>
+        <h3>Find the 5 nearest neighbours</h3>
+        <p>Pinecone is a specialist database for AI fingerprints. It scans all 105+ indexed project fingerprints and returns the 5 that are mathematically closest to yours — ranked by similarity score. No keywords needed; it finds meaning-level matches.</p>
+        <!-- Animated scan vis -->
+        <div class="search-vis">
+          <div class="search-beam"></div>
+          <div class="search-dots">
+            <div class="sdot hit"></div>
+            <div class="sdot"></div>
+            <div class="sdot hit"></div>
+            <div class="sdot"></div>
+            <div class="sdot"></div>
+            <div class="sdot hit"></div>
+            <div class="sdot"></div>
+            <div class="sdot hit"></div>
+            <div class="sdot"></div>
+            <div class="sdot"></div>
+            <div class="sdot hit"></div>
+            <div class="sdot"></div>
+          </div>
+        </div>
+        <p style="font-size:.72rem;color:var(--slate-400);margin-top:.35rem;">↑ Beam scanning 105+ projects — teal dots are your top 5 matches</p>
+      </div>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-icon-col">
+        <div class="pipe-num">6</div>
+      </div>
+      <div class="pipe-body" style="padding-bottom:0;">
+        <div class="pipe-tag">Claude AI</div>
+        <h3>Get a personal explanation for each match</h3>
+        <p>Claude reads your full profile + the 5 candidate projects, then writes a 2–3 sentence explanation for each one — naming your actual skills and why this project is a strong fit. Like having a career advisor review every match.</p>
+        <!-- Claude output vis -->
+        <div class="claude-out">
+          <strong style="font-size:.72rem;color:#86198f;display:block;margin-bottom:.35rem;">🤖 Claude says about your #1 match:</strong>
+          Your React and Python skills make you a strong fit for this open-source healthcare dashboard. Since you're interested in both Healthcare and Developer Tools, this project sits right at the intersection of your two strongest domains. At an intermediate level with 10+ hrs/week, you can make a real impact here.<span class="claude-cursor"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- After results -->
+  <div class="card mt-6 reveal">
+    <p class="section-tag">What You Get</p>
+    <h2 class="section-title" style="font-size:1.3rem;">Your match results</h2>
+    <div class="grid-3 mt-4">
+      <div class="hl-box reveal d1">
+        <p class="hl-title">📊 Match Score</p>
+        <p class="hl-body">Each project shows a similarity percentage — so you can see at a glance how close a fit it is.</p>
+      </div>
+      <div class="hl-box reveal d2">
+        <p class="hl-title">🔖 Bookmark</p>
+        <p class="hl-body">Save interesting projects to your personal shortlist. Review and compare them later from the Saved Projects page.</p>
+      </div>
+      <div class="hl-box reveal d3">
+        <p class="hl-title">✉️ Express Interest</p>
+        <p class="hl-body">One-click to log your interest in a project. Tracked in your Applications page — no more losing track of opportunities.</p>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- Footer -->
 <footer>
   <div class="footer-inner">
-    <a href="index.html" id="btn-prev" class="nav-btn">&#8592; Overview</a>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+    <a href="index.html" id="btn-prev" class="nav-btn disabled">← Overview</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;">
       <div id="page-dots" class="page-dots"></div>
       <span id="page-label" class="page-label"></span>
     </div>
-    <a href="architecture.html" id="btn-next" class="nav-btn">Architecture &#8594;</a>
+    <a href="architecture.html" id="btn-next" class="nav-btn disabled">Architecture →</a>
   </div>
 </footer>
 
 <script src="nav.js"></script>
+<style>
+@keyframes ping { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.6);opacity:0} }
+</style>
 </body>
 </html>

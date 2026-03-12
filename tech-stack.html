@@ -4,210 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeyondClassroom — Tech Stack &amp; Future Plans</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .layer-block {
-      background: rgba(255,255,255,0.88);
-      border: 1px solid rgba(148,163,184,0.18);
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(15,23,42,0.05);
-      margin-bottom: 0.875rem;
+    /* ── Stack visual cards ── */
+    .stack-visual {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: .875rem; margin-bottom: 2rem;
     }
-
-    .layer-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.875rem 1.25rem;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-100);
+    .sv-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 1.25rem .875rem; background: var(--card-bg);
+      border: 1px solid rgba(148,163,184,.18); border-radius: 1.125rem;
+      box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s;
+      cursor: default;
     }
+    .sv-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .sv-icon { font-size: 2rem; margin-bottom: .625rem; }
+    .sv-name { font-size: .82rem; font-weight: 700; color: var(--slate-900); }
+    .sv-role { font-size: .68rem; color: var(--slate-400); margin-top: .15rem; }
 
-    .layer-icon {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      flex-shrink: 0;
+    /* ── Timeline ── */
+    .timeline { position:relative; display:flex; flex-direction:column; gap:0; }
+    .timeline::before { content:''; position:absolute; left:1.3rem; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--teal) 0%,var(--violet) 100%); border-radius:1px; }
+    .tl-item { display:flex; gap:1.5rem; padding:0 0 1.75rem; position:relative; }
+    .tl-dot  { width:2.625rem; height:2.625rem; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; z-index:1; border:3px solid var(--white); box-shadow:var(--shadow-sm); margin-top:.1rem; }
+    .tl-body { flex:1; background:var(--card-bg); border:1px solid rgba(148,163,184,.18); border-radius:1rem; padding:1.25rem 1.375rem; box-shadow:var(--shadow-sm); transition:box-shadow .25s, transform .25s; }
+    .tl-body:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+    .tl-phase{ font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--slate-400); margin-bottom:.3rem; }
+    .tl-title{ font-size:1rem; font-weight:700; color:var(--slate-900); margin-bottom:.5rem; }
+    .tl-desc { font-size:.84rem; color:var(--slate-500); line-height:1.7; }
+
+    /* Future mini flow */
+    .mini-flow { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; margin-top:.875rem; }
+    .mf-box { font-size:.7rem; font-weight:700; padding:.2rem .6rem; border-radius:.375rem; }
+    .mf-arr { font-size:.9rem; color:var(--slate-300); }
+    .tl-impact { margin-top:.875rem; padding-top:.75rem; border-top:1px solid var(--slate-100); font-size:.75rem; font-weight:600; color:var(--teal-dark); }
+
+    /* Tags */
+    .tag-row   { display:flex; flex-wrap:wrap; gap:.375rem; margin-top:.75rem; }
+    .tag-pill  { font-size:.67rem; font-weight:600; padding:.15rem .55rem; border-radius:999px; background:var(--slate-100); color:var(--slate-600); border:1px solid var(--slate-200); }
+
+    @media(max-width:680px) {
+      .stack-visual { grid-template-columns:repeat(2,1fr); }
     }
-
-    .layer-name {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-
-    .layer-subtitle {
-      font-size: 0.72rem;
-      color: var(--slate-400);
-      margin-top: 0.05rem;
-    }
-
-    .tech-items {
-      padding: 0.875rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .tech-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      font-size: 0.83rem;
-    }
-
-    .tech-name {
-      font-weight: 700;
-      color: var(--slate-800);
-      min-width: 160px;
-      flex-shrink: 0;
-    }
-
-    .tech-purpose {
-      color: var(--slate-500);
-      line-height: 1.5;
-    }
-
-    /* Future plans */
-    .future-section {
-      background: linear-gradient(135deg, rgba(109,40,217,0.04) 0%, rgba(20,184,166,0.06) 100%);
-      border: 1px solid rgba(109,40,217,0.15);
-      border-radius: 1.25rem;
-      padding: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .future-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #7c3aed;
-      background: #ede9fe;
-      border: 1px solid #ddd6fe;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    .future-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--slate-900);
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
-    }
-
-    .future-desc {
-      font-size: 0.9rem;
-      color: var(--slate-500);
-      margin-bottom: 1.5rem;
-      max-width: 560px;
-      line-height: 1.7;
-    }
-
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 640px) {
-      .roadmap-grid { grid-template-columns: 1fr; }
-      .tech-name { min-width: 120px; }
-    }
-
-    .r-card {
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(148,163,184,0.2);
-      border-radius: 1rem;
-      padding: 1.25rem;
-      box-shadow: 0 4px 16px rgba(15,23,42,0.05);
-    }
-
-    .r-status {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #7c3aed;
-      background: #ede9fe;
-      border: 1px solid #ddd6fe;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-
-    .r-num {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--slate-400);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.35rem;
-    }
-
-    .r-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--slate-900);
-      margin-bottom: 0.5rem;
-      line-height: 1.3;
-    }
-
-    .r-body {
-      font-size: 0.82rem;
-      color: var(--slate-500);
-      line-height: 1.65;
-    }
-
-    .r-impact {
-      margin-top: 0.875rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--slate-100);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--teal-700);
-    }
-
-    .flow-mini {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-      margin-top: 0.875rem;
-    }
-
-    .flow-mini-row {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-size: 0.75rem;
-    }
-
-    .fm-box {
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.375rem;
-      font-weight: 600;
-      font-size: 0.72rem;
-    }
-
-    .fm-arrow { color: var(--slate-300); }
   </style>
 </head>
 <body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
 
-<!-- Navbar -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Beyond<span>Classroom</span></a>
+    <a href="index.html" class="nav-logo"><img src="branding.png" alt="BeyondClassroom" /></a>
     <ul class="nav-links">
       <li><a href="index.html">Overview</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
@@ -217,216 +65,220 @@
   </div>
 </nav>
 
-<div class="page-wrap pb-16">
+<div class="page-wrap pb-20">
 
-  <!-- Header -->
-  <div class="mb-6">
+  <div class="mb-6 reveal" style="padding-top:2rem;">
     <p class="section-tag">Technologies &amp; Roadmap</p>
-    <h1 class="section-title" style="font-size:2rem;">Tech Stack</h1>
-    <p class="section-desc">
-      Every technology powering BeyondClassroom — and what we're building next.
-    </p>
+    <h1 class="section-title" style="font-size:2.1rem;">Tech Stack &amp; Future Plans</h1>
+    <p class="section-desc">Every technology powering BeyondClassroom today — and what the team is building next to open the platform to the public.</p>
   </div>
 
-  <!-- Stack layers -->
+  <!-- ── Visual tech grid ── -->
+  <div class="stack-visual">
+    <div class="sv-card reveal d1">
+      <div class="sv-icon">⚛️</div>
+      <div class="sv-name">React 18</div>
+      <div class="sv-role">UI Library</div>
+    </div>
+    <div class="sv-card reveal d2">
+      <div class="sv-icon">⚡</div>
+      <div class="sv-name">Vite</div>
+      <div class="sv-role">Build Tool</div>
+    </div>
+    <div class="sv-card reveal d3">
+      <div class="sv-icon">🎨</div>
+      <div class="sv-name">Tailwind CSS</div>
+      <div class="sv-role">Styling</div>
+    </div>
+    <div class="sv-card reveal d4">
+      <div class="sv-icon">▲</div>
+      <div class="sv-name">Vercel</div>
+      <div class="sv-role">Frontend Deploy</div>
+    </div>
+    <div class="sv-card reveal d1">
+      <div class="sv-icon">🟩</div>
+      <div class="sv-name">Node.js</div>
+      <div class="sv-role">Runtime</div>
+    </div>
+    <div class="sv-card reveal d2">
+      <div class="sv-icon">🚂</div>
+      <div class="sv-name">Express</div>
+      <div class="sv-role">API Framework</div>
+    </div>
+    <div class="sv-card reveal d3">
+      <div class="sv-icon">⬡</div>
+      <div class="sv-name">Render</div>
+      <div class="sv-role">Backend Deploy</div>
+    </div>
+    <div class="sv-card reveal d4">
+      <div class="sv-icon">⚡</div>
+      <div class="sv-name">Supabase</div>
+      <div class="sv-role">DB + Auth</div>
+    </div>
+    <div class="sv-card reveal d1">
+      <div class="sv-icon">🟢</div>
+      <div class="sv-name">OpenAI</div>
+      <div class="sv-role">Embeddings</div>
+    </div>
+    <div class="sv-card reveal d2">
+      <div class="sv-icon">🌲</div>
+      <div class="sv-name">Pinecone</div>
+      <div class="sv-role">Vector DB</div>
+    </div>
+    <div class="sv-card reveal d3">
+      <div class="sv-icon">🤖</div>
+      <div class="sv-name">Claude</div>
+      <div class="sv-role">AI Explanations</div>
+    </div>
+    <div class="sv-card reveal d4">
+      <div class="sv-icon">📄</div>
+      <div class="sv-name">GitHub Actions</div>
+      <div class="sv-role">Docs CI/CD</div>
+    </div>
+  </div>
 
-  <div class="layer-block">
+  <!-- Layer details -->
+  <div class="layer-block reveal d1">
     <div class="layer-header">
-      <div class="layer-icon" style="background:#e0f2fe;color:#0369a1;">🖥️</div>
-      <div>
-        <div class="layer-name">Frontend</div>
-        <div class="layer-subtitle">Deployed on Vercel · beyond-classroom-frontend.vercel.app</div>
-      </div>
+      <div class="layer-icon" style="background:#dbeafe;color:#1d4ed8;">🖥️</div>
+      <div><div class="layer-name">Frontend — What you see</div><div class="layer-sub">beyond-classroom-frontend.vercel.app</div></div>
     </div>
     <div class="tech-items">
-      <div class="tech-row"><span class="tech-name">React 18</span><span class="tech-purpose">UI component library. All pages are React components with hooks for state and side effects.</span></div>
-      <div class="tech-row"><span class="tech-name">Vite</span><span class="tech-purpose">Build tool and dev server. Provides fast HMR and tree-shaking for production bundles.</span></div>
-      <div class="tech-row"><span class="tech-name">Tailwind CSS v4</span><span class="tech-purpose">Utility-first CSS. Custom design tokens (teal palette, surface-card, animations) defined in index.css.</span></div>
-      <div class="tech-row"><span class="tech-name">React Router v7</span><span class="tech-purpose">Client-side routing. Route guards (PrivateRoute, AdminRoute) protect authenticated pages.</span></div>
-      <div class="tech-row"><span class="tech-name">Vercel</span><span class="tech-purpose">Hosting + CDN. Auto-deploys from the main branch on every push to GitHub.</span></div>
+      <div class="tech-row"><span class="tech-name">React 18</span><span class="tech-purpose">Every screen is a React component — Profile, Results, Admin, Saved Projects, Applications, Login, Register.</span></div>
+      <div class="tech-row"><span class="tech-name">Vite</span><span class="tech-purpose">Bundles the app for production in seconds. Provides instant hot-reload during development.</span></div>
+      <div class="tech-row"><span class="tech-name">Tailwind CSS v4</span><span class="tech-purpose">The teal colour scheme, rounded cards, and animations are all Tailwind utility classes.</span></div>
+      <div class="tech-row"><span class="tech-name">React Router v7</span><span class="tech-purpose">Handles navigation. Route guards protect private pages and the admin-only dashboard from unauthorised access.</span></div>
     </div>
   </div>
 
-  <div class="layer-block">
+  <div class="layer-block reveal d2">
     <div class="layer-header">
       <div class="layer-icon" style="background:#fef9c3;color:#854d0e;">⬡</div>
-      <div>
-        <div class="layer-name">Backend</div>
-        <div class="layer-subtitle">Deployed on Render · beyondclassroom-6jzq.onrender.com</div>
-      </div>
+      <div><div class="layer-name">Backend — The brain</div><div class="layer-sub">beyondclassroom-6jzq.onrender.com</div></div>
     </div>
     <div class="tech-items">
-      <div class="tech-row"><span class="tech-name">Node.js</span><span class="tech-purpose">JavaScript runtime for the server. Chosen so the team uses one language across the stack.</span></div>
-      <div class="tech-row"><span class="tech-name">Express</span><span class="tech-purpose">Minimal HTTP framework. Routes organized by domain: auth, profile, match, saved, applications, admin.</span></div>
-      <div class="tech-row"><span class="tech-name">jsonwebtoken</span><span class="tech-purpose">Signs and verifies JWT tokens. Token payload: userId, email, is_admin. Expiry: 7 days.</span></div>
-      <div class="tech-row"><span class="tech-name">Render (free tier)</span><span class="tech-purpose">PaaS hosting. Auto-deploys from GitHub. Note: spins down after 15 min idle — first request ~30s cold start.</span></div>
+      <div class="tech-row"><span class="tech-name">Node.js + Express</span><span class="tech-purpose">Lightweight API server — 13 routes across auth, profile, matching, bookmarks, applications, and admin.</span></div>
+      <div class="tech-row"><span class="tech-name">JWT Tokens</span><span class="tech-purpose">Issued at login. Carries userId + is_admin flag. Every protected request verifies this token. Expires in 7 days.</span></div>
+      <div class="tech-row"><span class="tech-name">Render (free tier)</span><span class="tech-purpose">Auto-deploys from GitHub. Note: spins down after 15 min idle — first request after idle may take ~30s.</span></div>
     </div>
   </div>
 
-  <div class="layer-block">
+  <div class="layer-block reveal d3">
     <div class="layer-header">
       <div class="layer-icon" style="background:#ede9fe;color:#5b21b6;">⚡</div>
-      <div>
-        <div class="layer-name">Database &amp; Auth</div>
-        <div class="layer-subtitle">Supabase (PostgreSQL + Auth)</div>
-      </div>
+      <div><div class="layer-name">Database &amp; Authentication</div><div class="layer-sub">Supabase — PostgreSQL + Auth</div></div>
     </div>
     <div class="tech-items">
-      <div class="tech-row"><span class="tech-name">Supabase PostgreSQL</span><span class="tech-purpose">Three tables: profiles, saved_projects, applications. Row Level Security enabled; backend uses service key to bypass RLS.</span></div>
-      <div class="tech-row"><span class="tech-name">Supabase Auth</span><span class="tech-purpose">Email/password authentication. Admin role stored in app_metadata.is_admin (server-side only — users cannot self-elevate).</span></div>
+      <div class="tech-row"><span class="tech-name">PostgreSQL (3 tables)</span><span class="tech-purpose">profiles, saved_projects, applications. Row Level Security ensures each user sees only their own data.</span></div>
+      <div class="tech-row"><span class="tech-name">Supabase Auth</span><span class="tech-purpose">Email/password accounts. Admin status stored in app_metadata.is_admin — users can't self-elevate their role.</span></div>
     </div>
   </div>
 
-  <div class="layer-block">
-    <div class="layer-header">
-      <div class="layer-icon" style="background:#ecfdf5;color:#065f46;">🌲</div>
-      <div>
-        <div class="layer-name">Vector Database</div>
-        <div class="layer-subtitle">Pinecone — semantic project search</div>
-      </div>
-    </div>
-    <div class="tech-items">
-      <div class="tech-row"><span class="tech-name">Pinecone</span><span class="tech-purpose">Stores 1536-dimension embeddings for all 105+ projects. Cosine similarity query returns the top-5 closest matches to a student's profile vector.</span></div>
-      <div class="tech-row"><span class="tech-name">SDK v7</span><span class="tech-purpose">Upsert API uses index.upsert({ records: [...] }) format. Each record: id, values (float32[]), metadata (title, category, source, skills).</span></div>
-    </div>
-  </div>
-
-  <div class="layer-block">
+  <div class="layer-block reveal d4">
     <div class="layer-header">
       <div class="layer-icon" style="background:#fce7f3;color:#9d174d;">🤖</div>
-      <div>
-        <div class="layer-name">AI Services</div>
-        <div class="layer-subtitle">OpenAI Embeddings + Claude Explanations</div>
-      </div>
+      <div><div class="layer-name">AI Services</div><div class="layer-sub">OpenAI (fingerprints) + Anthropic Claude (explanations)</div></div>
     </div>
     <div class="tech-items">
-      <div class="tech-row"><span class="tech-name">OpenAI text-embedding-3-small</span><span class="tech-purpose">Converts student profiles and project descriptions into 1536-dimension vectors. Used during both seeding (projects) and matching (profile).</span></div>
-      <div class="tech-row"><span class="tech-name">Claude claude-sonnet-4-20250514</span><span class="tech-purpose">Receives the top-5 Pinecone results + student profile. Writes 2–3 sentence personalized explanations for each project. Responds in JSON.</span></div>
+      <div class="tech-row"><span class="tech-name">OpenAI text-embedding-3-small</span><span class="tech-purpose">Converts text to 1,536-number fingerprints. Used when indexing projects and when processing a student's profile.</span></div>
+      <div class="tech-row"><span class="tech-name">Claude claude-sonnet-4</span><span class="tech-purpose">Writes the personalised "why this fits you" explanation for each matched project — the most human-visible part of the pipeline.</span></div>
+      <div class="tech-row"><span class="tech-name">Pinecone</span><span class="tech-purpose">Vector database storing all 105+ project fingerprints. Millisecond nearest-neighbour search via cosine similarity.</span></div>
     </div>
   </div>
 
-  <!-- Separator -->
-  <div style="height:2rem;"></div>
-
-  <!-- Future Plans -->
-  <div class="future-section">
-    <div class="future-tag">
-      🔮 What We're Building Next
-    </div>
-    <h2 class="future-title">Future Plans</h2>
-    <p class="future-desc">
-      The current system matches students to projects. The next phase opens the platform to
-      <strong>clients</strong> — companies and individuals who want to post real projects and
-      connect with student talent directly. Admins will control quality through an approval workflow.
+  <!-- ── Future Plans ── -->
+  <div style="margin-top:2.5rem;margin-bottom:.875rem;" class="reveal">
+    <p class="section-tag">Roadmap</p>
+    <h2 class="section-title">What We're Building Next</h2>
+    <p class="section-desc">
+      Today, only admins can add projects. Phase 2 opens the platform to <strong>clients</strong> — businesses
+      and instructors who can post projects themselves, with admins approving before students see them.
     </p>
-
-    <div class="roadmap-grid">
-
-      <!-- Card 1 -->
-      <div class="r-card">
-        <div class="r-status">🔮 Planned</div>
-        <div class="r-num">PHASE 1</div>
-        <h3 class="r-title">Client Registration System</h3>
-        <p class="r-body">
-          Companies and individuals can register as <strong>client</strong> accounts — a separate
-          role from students. Clients get their own dashboard to view, edit, and track the
-          projects they've posted, along with metrics on how many students matched or expressed interest.
-        </p>
-        <div class="flow-mini">
-          <div class="flow-mini-row">
-            <span class="fm-box" style="background:#e0f2fe;color:#1e40af;">Client</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#fef9c3;color:#854d0e;">/auth/register (role: client)</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#ede9fe;color:#5b21b6;">Supabase</span>
-          </div>
-        </div>
-        <div class="r-impact">Impact: Opens platform to external contributors beyond admins</div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="r-card">
-        <div class="r-status">🔮 Planned</div>
-        <div class="r-num">PHASE 2</div>
-        <h3 class="r-title">Project Submission Portal</h3>
-        <p class="r-body">
-          Authenticated clients fill out a structured project posting form: title, description,
-          required skills, category, timeline, and compensation type. Submitted projects enter a
-          <strong>"pending"</strong> state and are stored in Supabase but not yet indexed in
-          Pinecone — so students won't see them until approved.
-        </p>
-        <div class="flow-mini">
-          <div class="flow-mini-row">
-            <span class="fm-box" style="background:#e0f2fe;color:#1e40af;">Client posts</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#fef9c3;color:#854d0e;">status: pending</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#ede9fe;color:#5b21b6;">projects table</span>
-          </div>
-        </div>
-        <div class="r-impact">Impact: Self-service project intake — no admin manual entry required</div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="r-card">
-        <div class="r-status">🔮 Planned</div>
-        <div class="r-num">PHASE 3</div>
-        <h3 class="r-title">Admin Approval Workflow</h3>
-        <p class="r-body">
-          Admins see a queue of pending projects in the admin dashboard. They can approve with
-          one click (auto-embeds into Pinecone, status → active) or reject with feedback
-          (client notified). This ensures quality control — only vetted projects reach students.
-        </p>
-        <div class="flow-mini">
-          <div class="flow-mini-row">
-            <span class="fm-box" style="background:var(--slate-100);color:var(--slate-700);">Admin approves</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#f0fdf4;color:#166534;">OpenAI embed</span>
-            <span class="fm-arrow">→</span>
-            <span class="fm-box" style="background:#ecfdf5;color:#065f46;">Pinecone live</span>
-          </div>
-        </div>
-        <div class="r-impact">Impact: Students only see curated, high-quality opportunities</div>
-      </div>
-
-    </div>
   </div>
 
-  <!-- Deployment summary -->
-  <div class="card">
-    <p class="section-tag">Deployment</p>
-    <h2 class="section-title" style="font-size:1.2rem;">Deployment Summary</h2>
-    <div class="grid-2 mt-3">
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.4rem;">▲ Frontend — Vercel</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);">Auto-deploys on push to <code>main</code>. Root directory: <code>frontend/</code>. Env: <code>VITE_API_URL</code> points to Render backend.</p>
-      </div>
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.4rem;">⬡ Backend — Render</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);">Auto-deploys from <code>backend/</code>. Start command: <code>node index.js</code>. All secrets (API keys) set in Render dashboard — never in code.</p>
-      </div>
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.4rem;">📄 Docs — GitHub Pages</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);">This site. Auto-deploys via GitHub Actions on push to <code>main</code>. Static HTML/CSS/JS — no build step needed.</p>
-      </div>
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.4rem;">⚡ Database — Supabase</p>
-        <p style="font-size:0.8rem;color:var(--slate-500);">Free tier. PostgreSQL + Auth + Storage. Connection via <code>@supabase/supabase-js</code> SDK with service role key on the backend.</p>
+  <div class="timeline">
+
+    <div class="tl-item reveal d1">
+      <div class="tl-dot" style="background:var(--teal);">🏢</div>
+      <div class="tl-body">
+        <div class="tl-phase">Phase 1</div>
+        <h3 class="tl-title">Client Registration System</h3>
+        <p class="tl-desc">Companies and individuals can register as <strong>client</strong> accounts — a separate role from students. Clients get a dashboard to manage their posted projects and see how many students matched or expressed interest. No admin bottleneck for every listing.</p>
+        <div class="mini-flow">
+          <span class="mf-box" style="background:#dbeafe;color:#1d4ed8;">Company registers</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#fef9c3;color:#854d0e;">role: client</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#ede9fe;color:#5b21b6;">Client dashboard</span>
+        </div>
+        <div class="tag-row">
+          <span class="tag-pill">New role: client</span>
+          <span class="tag-pill">Client dashboard</span>
+          <span class="tag-pill">Match analytics</span>
+        </div>
+        <div class="tl-impact">→ Anyone can bring a real project to the platform</div>
       </div>
     </div>
+
+    <div class="tl-item reveal d2">
+      <div class="tl-dot" style="background:#6366f1;">📝</div>
+      <div class="tl-body">
+        <div class="tl-phase">Phase 2</div>
+        <h3 class="tl-title">Project Submission Portal</h3>
+        <p class="tl-desc">Clients fill out a structured form — title, description, required skills, category, timeline, compensation. Submitted projects enter <strong>"pending review"</strong>: saved in the database but invisible to students until an admin approves. Prevents spam and low-quality listings from reaching students.</p>
+        <div class="mini-flow">
+          <span class="mf-box" style="background:#dbeafe;color:#1d4ed8;">Client posts project</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#fef3c7;color:#92400e;">status: pending</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#ede9fe;color:#5b21b6;">Hidden from students</span>
+        </div>
+        <div class="tag-row">
+          <span class="tag-pill">Project submission form</span>
+          <span class="tag-pill">Pending status</span>
+          <span class="tag-pill">Quality gate</span>
+        </div>
+        <div class="tl-impact">→ Self-service intake — no admin manual data entry</div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal d3">
+      <div class="tl-dot" style="background:var(--violet);">✅</div>
+      <div class="tl-body">
+        <div class="tl-phase">Phase 3</div>
+        <h3 class="tl-title">Admin Approval Workflow</h3>
+        <p class="tl-desc">Admins see a queue of pending submissions. One-click <strong>approve</strong> instantly fingerprints the project with OpenAI, upserts it into Pinecone, and makes it live for students. <strong>Reject</strong> sends the client feedback so they can fix and resubmit. Quality stays high as the platform scales.</p>
+        <div class="mini-flow">
+          <span class="mf-box" style="background:var(--slate-100);color:var(--slate-700);">Admin approves</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#f0fdf4;color:#166534;">OpenAI embed</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:#ecfdf5;color:#065f46;">Pinecone live</span>
+          <span class="mf-arr">→</span>
+          <span class="mf-box" style="background:var(--teal-pale);color:var(--teal-deep);">Students see it</span>
+        </div>
+        <div class="tag-row">
+          <span class="tag-pill">Pending queue UI</span>
+          <span class="tag-pill">Auto-embed on approve</span>
+          <span class="tag-pill">Reject with feedback</span>
+          <span class="tag-pill">Client notifications</span>
+        </div>
+        <div class="tl-impact">→ Students only ever see curated, vetted opportunities</div>
+      </div>
+    </div>
+
   </div>
 
 </div>
 
-<!-- Footer -->
 <footer>
   <div class="footer-inner">
-    <a href="architecture.html" id="btn-prev" class="nav-btn">&#8592; Architecture</a>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+    <a href="architecture.html" id="btn-prev" class="nav-btn disabled">← Architecture</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;">
       <div id="page-dots" class="page-dots"></div>
       <span id="page-label" class="page-label"></span>
     </div>
-    <a href="#" id="btn-next" class="nav-btn disabled">End &#8594;</a>
+    <a href="#" id="btn-next" class="nav-btn disabled">— End —</a>
   </div>
 </footer>
 

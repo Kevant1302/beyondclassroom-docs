@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeyondClassroom — Overview</title>
+  <title>BeyondClassroom — Student-Project Matching</title>
+  <meta name="description" content="AI-powered platform that matches students with real-world projects." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
 
-<!-- Navbar -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Beyond<span>Classroom</span></a>
+    <a href="index.html" class="nav-logo">
+      <img src="branding.png" alt="BeyondClassroom" />
+    </a>
     <ul class="nav-links">
       <li><a href="index.html">Overview</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
@@ -21,170 +26,188 @@
   </div>
 </nav>
 
-<div class="page-wrap pb-16">
+<div class="page-wrap pb-20">
 
-  <!-- Hero -->
+  <!-- ── HERO ─────────────────────────────── -->
   <div class="hero">
-    <div class="kicker">
-      <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-      SAIT Software Development &middot; Emerging Trends PC03 &middot; 2026
+    <div class="hero-inner">
+
+      <!-- Left: text -->
+      <div class="reveal">
+        <div class="hero-badge"><span class="live-dot"></span> SAIT · Emerging Trends PC03 · 2026</div>
+        <h1>Find real projects.<br><em>Build a real portfolio.</em></h1>
+        <p class="hero-desc">
+          BeyondClassroom connects students with authentic real-world opportunities using AI —
+          scanning 105+ live projects and explaining exactly why each one fits your unique skillset.
+        </p>
+        <div style="display:flex;gap:.875rem;flex-wrap:wrap;">
+          <a href="https://beyond-classroom-frontend.vercel.app" target="_blank" class="btn-primary">
+            Open the App
+            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <a href="how-it-works.html" class="btn-ghost">See How It Works →</a>
+        </div>
+        <p style="font-size:.75rem;color:var(--slate-400);margin-top:1.25rem;font-style:italic;">
+          "Real impact over hypothetical scenarios. Building portfolios that open doors, not just fulfill credits."
+        </p>
+      </div>
+
+      <!-- Right: animated illustration -->
+      <div class="hero-art reveal-right d2">
+        <!-- Orbit rings -->
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+
+        <!-- Orbit dots: skills orbiting the logo -->
+        <div class="o-dot" style="top:-22px;left:50%;transform:translateX(-50%);">🧑‍💻</div>
+        <div class="o-dot" style="right:-22px;top:50%;transform:translateY(-50%);">🎯</div>
+        <div class="o-dot" style="bottom:-22px;left:50%;transform:translateX(-50%);">🤖</div>
+        <div class="o-dot" style="left:-22px;top:50%;transform:translateY(-50%);">📂</div>
+
+        <!-- Centre logo -->
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="logo" />
+        </div>
+
+        <!-- Floating labels -->
+        <div class="float-tag ft-match">✦ 94% Match</div>
+        <div class="float-tag ft-score">🌲 Pinecone Search</div>
+        <div class="float-tag ft-ai">🤖 Claude AI</div>
+      </div>
+
     </div>
-    <h1>Student-Project<br><span>Matching Platform</span></h1>
-    <p class="hero-quote">
-      "Real impact over hypothetical scenarios. Meaningful learning over checkbox requirements.
-      Building portfolios that open doors, not just fulfill credits."
-    </p>
-    <p class="hero-desc">
-      An innovative platform connecting students with authentic real-world projects.
-      Using intelligent RAG technology to match talent with opportunity—transforming how
-      students build portfolios and gain real-world experience.
-    </p>
-    <a href="https://beyond-classroom-frontend.vercel.app" target="_blank" class="btn-primary">
-      Open the App
-      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-    </a>
   </div>
 
-  <!-- Stats -->
-  <div class="grid-3 mb-6">
-    <div class="card stat-card">
-      <div class="stat-num">105+</div>
+  <!-- ── STATS ─────────────────────────────── -->
+  <div class="stats-row mb-8">
+    <div class="stat-card reveal d1">
+      <div class="stat-num"><span data-count="105" data-suffix="+">0</span></div>
       <div class="stat-label">Projects Indexed</div>
     </div>
-    <div class="card stat-card">
-      <div class="stat-num">4</div>
-      <div class="stat-label">Live Sources</div>
+    <div class="stat-card reveal d2">
+      <div class="stat-num"><span data-count="4">0</span></div>
+      <div class="stat-label">Live Project Sources</div>
     </div>
-    <div class="card stat-card">
+    <div class="stat-card reveal d3">
       <div class="stat-num">Claude</div>
       <div class="stat-label">AI Explanations</div>
     </div>
   </div>
 
-  <!-- What is it -->
-  <div class="card mb-6">
-    <p class="section-tag">About the Platform</p>
-    <h2 class="section-title">What is BeyondClassroom?</h2>
-    <p style="font-size:0.92rem;color:var(--slate-500);line-height:1.75;">
-      BeyondClassroom is an AI-powered web application built by SAIT students to solve a real
-      problem: students struggle to find meaningful, real-world projects that match their
-      current skill set.
+  <!-- ── WHAT IS IT ─────────────────────────── -->
+  <div class="card mb-6 reveal">
+    <p class="section-tag">The Big Idea</p>
+    <h2 class="section-title">Like a dating app — for students and projects</h2>
+    <p style="font-size:.92rem;color:var(--slate-500);line-height:1.8;max-width:640px;margin-bottom:1.5rem;">
+      A dating app builds a taste profile and finds your compatible matches.
+      BeyondClassroom does the same — but for skills and real projects.
+      Your profile becomes an AI fingerprint. The system finds the 5 projects whose fingerprints
+      are the closest match. Then Claude explains <em>exactly</em> why each one fits you.
     </p>
-    <div class="grid-3 mt-6">
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.35rem;">For Students</p>
-        <p style="font-size:0.82rem;color:var(--slate-500);">Build a profile with your skills and interests, then get AI-matched to real projects from GitHub, HackerNews, freelance sites, and local businesses.</p>
+    <div class="grid-3">
+      <div class="hl-box reveal d1">
+        <p class="hl-title">🎓 For Students</p>
+        <p class="hl-body">Pick your skills and interests. Get matched to real projects from GitHub, HackerNews, freelance platforms, and local businesses.</p>
       </div>
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.35rem;">AI-Powered</p>
-        <p style="font-size:0.82rem;color:var(--slate-500);">OpenAI converts your profile into a 1536-dimension vector. Pinecone finds the closest project matches. Claude writes a personalized explanation of why each fits you.</p>
+      <div class="hl-box reveal d2">
+        <p class="hl-title">🤖 AI Fingerprinting</p>
+        <p class="hl-body">OpenAI converts your profile into a unique 1,536-number fingerprint. Pinecone finds the projects with the closest fingerprints.</p>
       </div>
-      <div class="highlight-box">
-        <p style="font-size:0.8rem;font-weight:700;color:var(--teal-700);margin-bottom:0.35rem;">Real Projects</p>
-        <p style="font-size:0.82rem;color:var(--slate-500);">60 curated static projects + live GitHub repos + HackerNews "Who's Hiring" posts + admin-submitted opportunities. New projects can be added by admins anytime.</p>
+      <div class="hl-box reveal d3">
+        <p class="hl-title">✍️ Personal Explanation</p>
+        <p class="hl-body">Claude reads your profile and each matched project — then writes 2–3 sentences explaining why it's a great fit, naming your actual skills.</p>
       </div>
     </div>
   </div>
 
-  <!-- Sources -->
-  <div class="card mb-6">
+  <!-- ── PROJECT SOURCES ────────────────────── -->
+  <div class="card mb-6 reveal">
     <p class="section-tag">Project Sources</p>
-    <h2 class="section-title">Where do projects come from?</h2>
-    <p class="section-desc">Four distinct pipelines feed the vector database that powers all matches.</p>
-    <div class="grid-2">
-      <div class="step-card">
-        <div class="step-badge" style="background:#24292e;">GH</div>
-        <div class="step-body">
-          <h3>GitHub</h3>
-          <p>~35 real open-source repositories. Indexed by title, description, and required skills.</p>
+    <h2 class="section-title">Where do 105+ projects come from?</h2>
+    <p class="section-desc">Four real pipelines feed a live database — no fake or made-up exercises.</p>
+
+    <!-- Visual source map -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;">
+      <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:1rem;transition:all .2s" onmouseenter="this.style.background='var(--teal-pale)';this.style.borderColor='var(--teal-soft)'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <div style="width:3rem;height:3rem;border-radius:.875rem;background:#24292e;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </div>
+        <div>
+          <p style="font-size:.9rem;font-weight:700;color:var(--slate-900);margin-bottom:.25rem;">GitHub</p>
+          <p style="font-size:.8rem;color:var(--slate-500);line-height:1.55;">~35 real open-source repos — startups and developer tools actively seeking contributors.</p>
         </div>
       </div>
-      <div class="step-card">
-        <div class="step-badge" style="background:#ff6600;">HN</div>
-        <div class="step-body">
-          <h3>Hacker News Hiring</h3>
-          <p>~10 posts from HN "Who's Hiring" threads — startup and freelance opportunities.</p>
+
+      <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:1rem;transition:all .2s" onmouseenter="this.style.background='#fff7ed';this.style.borderColor='#fed7aa'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <div style="width:3rem;height:3rem;border-radius:.875rem;background:#ff6600;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900;color:white;font-size:1rem;">Y</div>
+        <div>
+          <p style="font-size:.9rem;font-weight:700;color:var(--slate-900);margin-bottom:.25rem;">Hacker News</p>
+          <p style="font-size:.8rem;color:var(--slate-500);line-height:1.55;">~10 posts from "Who's Hiring" threads — startup opportunities from the world's most famous tech community.</p>
         </div>
       </div>
-      <div class="step-card">
-        <div class="step-badge" style="background:var(--teal-600);">📋</div>
-        <div class="step-body">
-          <h3>Static Projects</h3>
-          <p>60 curated real-world project descriptions across beginner, intermediate, and advanced levels.</p>
+
+      <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:1rem;transition:all .2s" onmouseenter="this.style.background='var(--teal-pale)';this.style.borderColor='var(--teal-soft)'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <div style="width:3rem;height:3rem;border-radius:.875rem;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;">📋</div>
+        <div>
+          <p style="font-size:.9rem;font-weight:700;color:var(--slate-900);margin-bottom:.25rem;">Curated Projects</p>
+          <p style="font-size:.8rem;color:var(--slate-500);line-height:1.55;">60 handpicked projects — non-profits, small businesses, healthcare, education, and more across all skill levels.</p>
         </div>
       </div>
-      <div class="step-card">
-        <div class="step-badge" style="background:#6d28d9;">✦</div>
-        <div class="step-body">
-          <h3>Admin Submitted</h3>
-          <p>Local businesses and instructors can submit projects through the admin panel — instantly indexed.</p>
+
+      <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:1rem;transition:all .2s" onmouseenter="this.style.background='var(--violet-pale)';this.style.borderColor='#ddd6fe'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <div style="width:3rem;height:3rem;border-radius:.875rem;background:var(--violet);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;">✦</div>
+        <div>
+          <p style="font-size:.9rem;font-weight:700;color:var(--slate-900);margin-bottom:.25rem;">Admin Submitted</p>
+          <p style="font-size:.8rem;color:var(--slate-500);line-height:1.55;">Local businesses and instructors post projects directly — fingerprinted and searchable within seconds.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Team -->
-  <div class="card">
-    <p class="section-tag">Project Team</p>
-    <h2 class="section-title">Meet the Team</h2>
-    <p class="section-desc">6 beginner-to-intermediate students at SAIT, building real production software.</p>
-    <div class="grid-2">
-      <div class="team-card">
+  <!-- ── TEAM ──────────────────────────────── -->
+  <div class="card reveal">
+    <p class="section-tag">The Team</p>
+    <h2 class="section-title">6 Students. 1 Real Product.</h2>
+    <p class="section-desc">Built from scratch in a 6-week sprint at SAIT — no shortcuts on the hard parts.</p>
+    <div class="team-grid">
+      <div class="team-card reveal d1">
         <div class="team-avatar">KP</div>
-        <div>
-          <div class="team-name">Kevant Patel</div>
-          <div class="team-role">Project Manager</div>
-        </div>
+        <div><div class="team-name">Kevant Patel</div><div class="team-role">Project Manager</div></div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal d2">
         <div class="team-avatar">EN</div>
-        <div>
-          <div class="team-name">Eva Nandal</div>
-          <div class="team-role">Frontend Developer</div>
-        </div>
+        <div><div class="team-name">Eva Nandal</div><div class="team-role">Frontend Developer</div></div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal d3">
         <div class="team-avatar">JK</div>
-        <div>
-          <div class="team-name">Jasleen Kaur</div>
-          <div class="team-role">Technical Architecture / AI Engineering</div>
-        </div>
+        <div><div class="team-name">Jasleen Kaur</div><div class="team-role">Technical Architecture / AI Engineering</div></div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal d4">
         <div class="team-avatar">JV</div>
-        <div>
-          <div class="team-name">Joao Vitor Santiago Viana Melo</div>
-          <div class="team-role">Full Stack Developer / Backend Lead</div>
-        </div>
+        <div><div class="team-name">Joao Vitor S.V. Melo</div><div class="team-role">Full Stack Developer / Backend Lead</div></div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal d5">
         <div class="team-avatar">NK</div>
-        <div>
-          <div class="team-name">Naman Khanna</div>
-          <div class="team-role">AI Integration / Backend Development</div>
-        </div>
+        <div><div class="team-name">Naman Khanna</div><div class="team-role">AI Integration / Backend Development</div></div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal d6">
         <div class="team-avatar">TD</div>
-        <div>
-          <div class="team-name">Tushar Dawar</div>
-          <div class="team-role">QA / Testing</div>
-        </div>
+        <div><div class="team-name">Tushar Dawar</div><div class="team-role">QA / Testing</div></div>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- Footer pagination -->
 <footer>
   <div class="footer-inner">
-    <a href="#" id="btn-prev" class="nav-btn disabled">&#8592; Prev</a>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+    <a href="#" id="btn-prev" class="nav-btn disabled">← Prev</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;">
       <div id="page-dots" class="page-dots"></div>
       <span id="page-label" class="page-label"></span>
     </div>
-    <a href="how-it-works.html" id="btn-next" class="nav-btn">How It Works &#8594;</a>
+    <a href="how-it-works.html" id="btn-next" class="nav-btn">How It Works →</a>
   </div>
 </footer>
 

@@ -4,148 +4,99 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeyondClassroom — System Architecture</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* Architecture-specific styles */
-    .arch-section {
-      background: rgba(255,255,255,0.88);
-      border: 1px solid rgba(148,163,184,0.18);
-      border-radius: 1.25rem;
-      box-shadow: var(--shadow);
-      padding: 1.75rem;
-      margin-bottom: 1rem;
+    /* ── Animated system map ── */
+    .sys-map {
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: 1.25rem; padding: 2rem 1.5rem;
+      display: flex; flex-direction: column; gap: 0;
     }
 
-    .flow-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 1.5rem;
-      background: var(--slate-50);
-      border-radius: 0.875rem;
-      border: 1px solid var(--slate-200);
+    .sys-row {
+      display: grid; grid-template-columns: 170px 44px 1fr;
+      align-items: center; min-height: 56px;
     }
 
-    .flow-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .sys-box {
+      padding: .65rem 1rem; border-radius: .75rem;
+      font-size: .8rem; font-weight: 700; line-height: 1.3;
+      cursor: default; transition: transform .2s, box-shadow .2s;
     }
+    .sys-box:hover { transform: scale(1.06); box-shadow: var(--shadow); z-index: 2; position: relative; }
+    .sys-box small { display:block; font-size:.62rem; font-weight:500; opacity:.72; margin-top:.1rem; }
 
-    .flow-box {
-      border-radius: 0.625rem;
-      padding: 0.6rem 1rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      min-width: 130px;
-      line-height: 1.3;
+    .b-browser  { background:#dbeafe; color:#1d4ed8; border:1px solid #bfdbfe; }
+    .b-vercel   { background:var(--teal-pale); color:var(--teal-deep); border:1px solid var(--teal-soft); }
+    .b-render   { background:#fef9c3; color:#854d0e; border:1px solid #fde68a; }
+    .b-supabase { background:#ede9fe; color:#5b21b6; border:1px solid #ddd6fe; }
+    .b-pinecone { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    .b-openai   { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+    .b-claude   { background:#fce7f3; color:#9d174d; border:1px solid #fbcfe8; }
+
+    .sys-arr {
+      display: flex; align-items: center; justify-content: center;
     }
+    .sys-arr svg { animation: arrAnim 1.8s ease-in-out infinite; }
+    @keyframes arrAnim { 0%,100%{opacity:.4;transform:translateX(0)} 50%{opacity:1;transform:translateX(5px)} }
 
-    .flow-box small {
-      display: block;
-      font-weight: 500;
-      font-size: 0.64rem;
-      opacity: 0.75;
-      margin-top: 0.15rem;
+    .sys-note {
+      font-size: .75rem; color: var(--slate-400); font-style: italic; padding-left: .625rem; line-height: 1.5;
     }
+    .sys-note strong { color: var(--slate-600); font-style: normal; }
 
-    .box-browser   { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-    .box-frontend  { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-100); }
-    .box-backend   { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
-    .box-supabase  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
-    .box-pinecone  { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .box-openai    { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
-    .box-claude    { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
-    .box-admin     { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); }
+    .sys-gap { height: 10px; }
 
-    .arrow { font-size: 1.2rem; color: var(--slate-400); flex-shrink: 0; }
-    .arrow-down {
-      font-size: 1.1rem;
-      color: var(--slate-300);
-      text-align: center;
-      margin: 0 0 0 1rem;
+    /* Divider label */
+    .sys-divider {
+      display: flex; align-items: center; gap: .75rem;
+      color: var(--slate-400); font-size: .7rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin: .5rem 0;
     }
+    .sys-divider::before, .sys-divider::after { content:''; flex:1; height:1px; background:var(--slate-200); }
 
-    .endpoint-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
+    /* Service grid */
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .875rem; }
+    .svc-card {
+      padding: 1.25rem; border-radius: 1rem;
+      border: 1px solid rgba(148,163,184,.18); background: var(--card-bg);
+      box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s;
     }
+    .svc-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .svc-em  { font-size: 1.6rem; margin-bottom: .5rem; }
+    .svc-nm  { font-size: .9rem; font-weight: 700; color: var(--slate-900); }
+    .svc-rl  { font-size: .72rem; color: var(--teal-dark); font-weight: 600; margin-bottom: .35rem; }
+    .svc-ds  { font-size: .78rem; color: var(--slate-500); line-height: 1.55; }
 
-    .endpoint-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-size: 0.82rem;
+    /* Endpoint table */
+    .ep-list { list-style:none; display:flex; flex-direction:column; gap:.35rem; }
+    .ep-row  { display:flex; align-items:center; gap:.625rem; font-size:.82rem; padding:.375rem .5rem; border-radius:.5rem; transition:background .15s; }
+    .ep-row:hover { background: var(--slate-50); }
+    .method  { font-size:.62rem; font-weight:800; letter-spacing:.04em; padding:.12rem .45rem; border-radius:.3rem; flex-shrink:0; min-width:38px; text-align:center; }
+    .post { background:#fef3c7; color:#92400e; }
+    .get  { background:#dcfce7; color:#166534; }
+    .del  { background:#fee2e2; color:#991b1b; }
+    .route { font-family:monospace; font-size:.8rem; color:var(--slate-700); font-weight:600; }
+    .rdesc { color:var(--slate-400); font-size:.76rem; }
+
+    @media (max-width:680px) {
+      .sys-row { grid-template-columns: 130px 36px 1fr; }
+      .svc-grid { grid-template-columns: repeat(2,1fr); }
     }
-
-    .method {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.3rem;
-      flex-shrink: 0;
+    @media (max-width:460px) {
+      .svc-grid { grid-template-columns: 1fr; }
     }
-
-    .method-post { background: #fef3c7; color: #92400e; }
-    .method-get  { background: #dcfce7; color: #166534; }
-    .method-del  { background: #fee2e2; color: #991b1b; }
-
-    .route {
-      font-family: 'Courier New', monospace;
-      font-size: 0.8rem;
-      color: var(--slate-700);
-      font-weight: 600;
-    }
-
-    .route-desc {
-      color: var(--slate-400);
-      font-size: 0.78rem;
-    }
-
-    .db-table {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .db-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.625rem 0.875rem;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 0.5rem;
-      font-size: 0.82rem;
-    }
-
-    .db-icon {
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 0.375rem;
-      background: #ede9fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      flex-shrink: 0;
-    }
-
-    .db-name { font-weight: 700; color: var(--slate-900); }
-    .db-cols { font-size: 0.72rem; color: var(--slate-400); margin-top: 0.1rem; }
   </style>
 </head>
 <body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
 
-<!-- Navbar -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Beyond<span>Classroom</span></a>
+    <a href="index.html" class="nav-logo"><img src="branding.png" alt="BeyondClassroom" /></a>
     <ul class="nav-links">
       <li><a href="index.html">Overview</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
@@ -155,220 +106,187 @@
   </div>
 </nav>
 
-<div class="page-wrap pb-16">
+<div class="page-wrap pb-20">
 
-  <!-- Header -->
-  <div class="mb-6">
+  <div class="mb-6 reveal" style="padding-top:2rem;">
     <p class="section-tag">System Design</p>
-    <h1 class="section-title" style="font-size:2rem;">System Architecture</h1>
-    <p class="section-desc">
-      How the frontend, backend, databases, and AI services connect to deliver project matches.
-    </p>
+    <h1 class="section-title" style="font-size:2.1rem;">System Architecture</h1>
+    <p class="section-desc">Six real services. Animated arrows show data moving through the system — from your click to your match results.</p>
   </div>
 
-  <!-- Main architecture diagram -->
-  <div class="arch-section mb-6">
-    <p class="section-tag">Request Flow</p>
-    <h2 class="section-title" style="font-size:1.2rem;">End-to-End Data Flow</h2>
+  <!-- ── Animated system map ── -->
+  <div class="card mb-6 reveal">
+    <p class="section-tag">Data Flow</p>
+    <h2 class="section-title" style="font-size:1.2rem;">A match request — step by step</h2>
+    <p style="font-size:.8rem;color:var(--slate-400);margin-bottom:1.25rem;">Hover any service box for a visual pop. Animated arrows show the direction of data.</p>
 
-    <div class="flow-container mt-3">
+    <div class="sys-map">
 
-      <!-- Row 1: Browser → Vercel -->
-      <div class="flow-row">
-        <div class="flow-box box-browser">
-          🖥️ Browser
-          <small>Student's device</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-frontend">
-          ▲ Vercel
-          <small>React + Vite + Tailwind</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-backend">
-          ⬡ Render
-          <small>Node.js + Express API</small>
-        </div>
+      <div class="sys-row reveal d1">
+        <div class="sys-box b-browser">🖥️ Your Browser<small>Chrome / Firefox / Safari</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">You open the app. Every page arrives instantly from Vercel's global CDN.</div>
+      </div>
+      <div class="sys-gap"></div>
+
+      <div class="sys-row reveal d2">
+        <div class="sys-box b-vercel">▲ Vercel<small>React frontend</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">When you click "Find My Projects," Vercel forwards the request to Render with your auth token.</div>
+      </div>
+      <div class="sys-gap"></div>
+
+      <div class="sys-row reveal d3">
+        <div class="sys-box b-render">⬡ Render<small>Node.js + Express API</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note"><strong>The brain.</strong> Verifies your token, fetches your profile, and orchestrates the three AI steps below.</div>
       </div>
 
-      <div class="arrow-down">↓ &nbsp; Matching pipeline starts here</div>
+      <div class="sys-divider">matching pipeline</div>
 
-      <!-- Row 2: Backend → Supabase -->
-      <div class="flow-row" style="margin-left:1.5rem;">
-        <div class="flow-box box-backend">
-          ⬡ Render
-          <small>Express backend</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-supabase">
-          ⚡ Supabase
-          <small>PostgreSQL · Auth · RLS</small>
-        </div>
-        <div style="font-size:0.75rem;color:var(--slate-400);align-self:flex-end;padding-bottom:0.5rem;margin-left:0.5rem;">
-          Fetch student profile<br>profiles / saved_projects / applications
-        </div>
+      <div class="sys-row reveal d4">
+        <div class="sys-box b-supabase">⚡ Supabase<small>Database + Auth</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">Stores your profile (skills, interests), bookmarks, and applications. Auth manages secure login tokens.</div>
+      </div>
+      <div class="sys-gap"></div>
+
+      <div class="sys-row reveal d5">
+        <div class="sys-box b-openai">🟢 OpenAI<small>text-embedding-3-small</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">Converts your profile text into 1,536 numbers — your AI fingerprint. Projects were pre-fingerprinted the same way.</div>
+      </div>
+      <div class="sys-gap"></div>
+
+      <div class="sys-row reveal d6">
+        <div class="sys-box b-pinecone">🌲 Pinecone<small>Vector database</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">Compares your fingerprint to 105+ project fingerprints. Returns the 5 closest matches ranked by similarity score.</div>
+      </div>
+      <div class="sys-gap"></div>
+
+      <div class="sys-row reveal">
+        <div class="sys-box b-claude">🤖 Claude API<small>claude-sonnet-4</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note">Reads your profile + 5 candidate projects. Writes a personalized 2–3 sentence explanation for each one. Returns as JSON.</div>
       </div>
 
-      <div class="arrow-down">↓ &nbsp; Profile text assembled → embed</div>
+      <div class="sys-divider">results delivered</div>
 
-      <!-- Row 3: Backend → OpenAI -->
-      <div class="flow-row" style="margin-left:1.5rem;">
-        <div class="flow-box box-backend">
-          ⬡ Render
-          <small>Express backend</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-openai">
-          🟢 OpenAI API
-          <small>text-embedding-3-small</small>
-        </div>
-        <div style="font-size:0.75rem;color:var(--slate-400);align-self:flex-end;padding-bottom:0.5rem;margin-left:0.5rem;">
-          Returns 1536-dim vector
-        </div>
-      </div>
-
-      <div class="arrow-down">↓ &nbsp; Vector query → find top 5 projects</div>
-
-      <!-- Row 4: Backend → Pinecone -->
-      <div class="flow-row" style="margin-left:1.5rem;">
-        <div class="flow-box box-backend">
-          ⬡ Render
-          <small>Express backend</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-pinecone">
-          🌲 Pinecone
-          <small>Vector DB · cosine similarity</small>
-        </div>
-        <div style="font-size:0.75rem;color:var(--slate-400);align-self:flex-end;padding-bottom:0.5rem;margin-left:0.5rem;">
-          105+ project embeddings indexed<br>Returns top 5 ranked candidates
-        </div>
-      </div>
-
-      <div class="arrow-down">↓ &nbsp; Top 5 + student profile → generate explanations</div>
-
-      <!-- Row 5: Backend → Claude -->
-      <div class="flow-row" style="margin-left:1.5rem;">
-        <div class="flow-box box-backend">
-          ⬡ Render
-          <small>Express backend</small>
-        </div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-claude">
-          🤖 Claude API
-          <small>claude-sonnet-4-20250514</small>
-        </div>
-        <div style="font-size:0.75rem;color:var(--slate-400);align-self:flex-end;padding-bottom:0.5rem;margin-left:0.5rem;">
-          Writes personalized "why this fits you"<br>explanation for each project
-        </div>
-      </div>
-
-      <div class="arrow-down">↓ &nbsp; JSON response → frontend renders cards</div>
-
-      <!-- Row 6: Back to browser -->
-      <div class="flow-row">
-        <div class="flow-box box-browser">
-          🖥️ Browser
-          <small>5 ranked match cards displayed</small>
-        </div>
-        <div style="font-size:0.75rem;color:var(--slate-400);align-self:flex-end;padding-bottom:0.5rem;margin-left:0.75rem;">
-          Score %, project details, skills, Claude explanation shown to student
-        </div>
+      <div class="sys-row reveal">
+        <div class="sys-box b-browser">🖥️ Your Browser<small>5 ranked match cards shown</small></div>
+        <div class="sys-arr"><svg width="20" height="20" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="sys-note" style="color:#166534;"><strong>Done.</strong> You see 5 project cards — each with a match score, details, and Claude's explanation.</div>
       </div>
 
     </div>
   </div>
 
-  <!-- Admin flow -->
-  <div class="arch-section mb-6">
-    <p class="section-tag">Admin Pipeline</p>
-    <h2 class="section-title" style="font-size:1.2rem;">Admin Index Refresh</h2>
-    <div class="flow-container mt-3">
-      <div class="flow-row">
-        <div class="flow-box box-admin">👤 Admin User<small>is_admin = true</small></div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-backend">POST /admin/refresh-index<small>or /admin/submit-project</small></div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-openai">OpenAI Embed<small>each project</small></div>
-        <div class="arrow">→</div>
-        <div class="flow-box box-pinecone">Pinecone Upsert<small>index.upsert({records})</small></div>
+  <!-- ── Service cards ── -->
+  <div class="card mb-6 reveal">
+    <p class="section-tag">Services</p>
+    <h2 class="section-title" style="font-size:1.2rem;">6 Real Services — Nothing Mocked</h2>
+    <div class="svc-grid mt-4">
+      <div class="svc-card reveal d1">
+        <div class="svc-em">▲</div>
+        <div class="svc-nm">Vercel</div>
+        <div class="svc-rl">Frontend hosting</div>
+        <div class="svc-ds">Auto-deploys every time code is pushed to GitHub. Serves the app globally via CDN — fast anywhere.</div>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-em">⬡</div>
+        <div class="svc-nm">Render</div>
+        <div class="svc-rl">Backend API</div>
+        <div class="svc-ds">Runs the Express server. All secret API keys live only here — never in the frontend code.</div>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-em">⚡</div>
+        <div class="svc-nm">Supabase</div>
+        <div class="svc-rl">Database + Auth</div>
+        <div class="svc-ds">PostgreSQL with 3 tables. Row Level Security ensures your data is visible only to you.</div>
+      </div>
+      <div class="svc-card reveal d4">
+        <div class="svc-em">🟢</div>
+        <div class="svc-nm">OpenAI</div>
+        <div class="svc-rl">AI Fingerprinting</div>
+        <div class="svc-ds"><code>text-embedding-3-small</code> — turns text into 1,536-number fingerprints for both projects and profiles.</div>
+      </div>
+      <div class="svc-card reveal d5">
+        <div class="svc-em">🌲</div>
+        <div class="svc-nm">Pinecone</div>
+        <div class="svc-rl">Vector database</div>
+        <div class="svc-ds">Stores all 105+ project fingerprints. Finds the 5 closest to a student profile in milliseconds.</div>
+      </div>
+      <div class="svc-card reveal d6">
+        <div class="svc-em">🤖</div>
+        <div class="svc-nm">Claude (Anthropic)</div>
+        <div class="svc-rl">AI explanations</div>
+        <div class="svc-ds">Writes human-readable, personalised explanations for each matched project. Returns structured JSON.</div>
       </div>
     </div>
-    <p style="font-size:0.82rem;color:var(--slate-500);margin-top:0.875rem;line-height:1.6;">
-      Admin users are identified by <code>app_metadata.is_admin = true</code> in Supabase Auth —
-      this field is set server-side and cannot be modified by the user. The JWT token carries
-      the flag, and an <code>isAdmin</code> Express middleware protects all <code>/admin/*</code> routes.
-    </p>
   </div>
 
-  <!-- API Endpoints -->
-  <div class="arch-section mb-6">
-    <p class="section-tag">API Reference</p>
-    <h2 class="section-title" style="font-size:1.2rem;">All 11 Endpoints</h2>
-    <p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:1rem;">
-      Backend runs on Render: <code>https://beyondclassroom-6jzq.onrender.com</code>
-    </p>
-    <ul class="endpoint-list">
-      <li><span class="method method-post">POST</span><span class="route">/auth/register</span><span class="route-desc">— Create account (email, password, full_name)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/auth/login</span><span class="route-desc">— Sign in → returns JWT + user object with is_admin</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/profile</span><span class="route-desc">— Save / update student profile (auth required)</span></li>
-      <li><span class="method method-get">GET</span><span class="route">/profile/:userId</span><span class="route-desc">— Retrieve student profile (auth required)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/match</span><span class="route-desc">— Run AI matching pipeline → 5 ranked projects (auth required)</span></li>
-      <li><span class="method method-get">GET</span><span class="route">/saved</span><span class="route-desc">— List bookmarked projects (auth required)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/saved</span><span class="route-desc">— Bookmark a project (auth required)</span></li>
-      <li><span class="method method-del">DELETE</span><span class="route">/saved/:id</span><span class="route-desc">— Remove bookmark (auth required)</span></li>
-      <li><span class="method method-get">GET</span><span class="route">/applications</span><span class="route-desc">— List expressed interests (auth required)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/applications</span><span class="route-desc">— Express interest in a project (auth required)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/admin/refresh-index</span><span class="route-desc">— Re-seed Pinecone (admin only)</span></li>
-      <li><span class="method method-post">POST</span><span class="route">/admin/submit-project</span><span class="route-desc">— Add new project to DB + Pinecone (admin only)</span></li>
-      <li><span class="method method-get">GET</span><span class="route">/health</span><span class="route-desc">— Health check → { status: "ok" }</span></li>
+  <!-- ── API Endpoints ── -->
+  <div class="card mb-6 reveal">
+    <p class="section-tag">API</p>
+    <h2 class="section-title" style="font-size:1.2rem;">All 13 Endpoints</h2>
+    <p style="font-size:.8rem;color:var(--slate-400);margin-bottom:1rem;">Backend: <code>https://beyondclassroom-6jzq.onrender.com</code></p>
+    <ul class="ep-list">
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/auth/register</span><span class="rdesc">— Create new account</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/auth/login</span><span class="rdesc">— Sign in → JWT token + admin flag</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/profile</span><span class="rdesc">— Save / update student profile</span></li>
+      <li class="ep-row"><span class="method get">GET</span><span class="route">/profile/:userId</span><span class="rdesc">— Retrieve profile</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/match</span><span class="rdesc">— Run full AI pipeline → 5 ranked projects</span></li>
+      <li class="ep-row"><span class="method get">GET</span><span class="route">/saved</span><span class="rdesc">— List bookmarked projects</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/saved</span><span class="rdesc">— Bookmark a project</span></li>
+      <li class="ep-row"><span class="method del">DEL</span><span class="route">/saved/:id</span><span class="rdesc">— Remove bookmark</span></li>
+      <li class="ep-row"><span class="method get">GET</span><span class="route">/applications</span><span class="rdesc">— List expressed interests</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/applications</span><span class="rdesc">— Express interest in a project</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/admin/refresh-index</span><span class="rdesc">— Re-seed Pinecone (admin only)</span></li>
+      <li class="ep-row"><span class="method post">POST</span><span class="route">/admin/submit-project</span><span class="rdesc">— Add new project (admin only)</span></li>
+      <li class="ep-row"><span class="method get">GET</span><span class="route">/health</span><span class="rdesc">— Server health check</span></li>
     </ul>
   </div>
 
-  <!-- Database -->
-  <div class="arch-section">
-    <p class="section-tag">Database</p>
-    <h2 class="section-title" style="font-size:1.2rem;">Supabase Tables</h2>
-    <div class="db-table mt-3">
-      <div class="db-row">
-        <div class="db-icon">📋</div>
+  <!-- ── DB Tables ── -->
+  <div class="card reveal">
+    <p class="section-tag">Data Storage</p>
+    <h2 class="section-title" style="font-size:1.2rem;">3 Database Tables</h2>
+    <div style="display:flex;flex-direction:column;gap:.625rem;margin-top:1rem;">
+      <div style="display:flex;align-items:center;gap:1rem;padding:.875rem 1.125rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:.875rem;transition:all .2s;cursor:default" onmouseenter="this.style.background='var(--teal-pale)';this.style.borderColor='var(--teal-soft)'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <span style="font-size:1.4rem;flex-shrink:0;">👤</span>
         <div>
-          <div class="db-name">profiles</div>
-          <div class="db-cols">user_id · full_name · skills[] · interests[] · experience_level · availability · created_at · updated_at</div>
+          <p style="font-size:.875rem;font-weight:700;color:var(--slate-900);">profiles</p>
+          <p style="font-size:.72rem;color:var(--slate-400);margin-top:.1rem;">user_id · full_name · skills[ ] · interests[ ] · experience_level · availability · updated_at</p>
         </div>
       </div>
-      <div class="db-row">
-        <div class="db-icon">🔖</div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:.875rem 1.125rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:.875rem;transition:all .2s;cursor:default" onmouseenter="this.style.background='var(--teal-pale)';this.style.borderColor='var(--teal-soft)'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <span style="font-size:1.4rem;flex-shrink:0;">🔖</span>
         <div>
-          <div class="db-name">saved_projects</div>
-          <div class="db-cols">user_id · project_id · title · description · source · url · required_skills[] · category · complexity · score · explanation · saved_at</div>
+          <p style="font-size:.875rem;font-weight:700;color:var(--slate-900);">saved_projects</p>
+          <p style="font-size:.72rem;color:var(--slate-400);margin-top:.1rem;">user_id · project_id · title · description · source · url · required_skills[ ] · score · explanation · saved_at</p>
         </div>
       </div>
-      <div class="db-row">
-        <div class="db-icon">✉️</div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:.875rem 1.125rem;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:.875rem;transition:all .2s;cursor:default" onmouseenter="this.style.background='var(--teal-pale)';this.style.borderColor='var(--teal-soft)'" onmouseleave="this.style.background='var(--slate-50)';this.style.borderColor='var(--slate-200)'">
+        <span style="font-size:1.4rem;flex-shrink:0;">✉️</span>
         <div>
-          <div class="db-name">applications</div>
-          <div class="db-cols">user_id · project_id · title · source · url · contact_email · applied_at</div>
+          <p style="font-size:.875rem;font-weight:700;color:var(--slate-900);">applications</p>
+          <p style="font-size:.72rem;color:var(--slate-400);margin-top:.1rem;">user_id · project_id · title · source · url · contact_email · applied_at</p>
         </div>
       </div>
     </div>
-    <p style="font-size:0.8rem;color:var(--slate-400);margin-top:0.875rem;">
-      Row Level Security (RLS) enabled. Backend uses the Supabase <strong>service key</strong>
-      to bypass RLS for all server-side operations.
-    </p>
   </div>
 
 </div>
 
-<!-- Footer -->
 <footer>
   <div class="footer-inner">
-    <a href="how-it-works.html" id="btn-prev" class="nav-btn">&#8592; How It Works</a>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+    <a href="how-it-works.html" id="btn-prev" class="nav-btn disabled">← How It Works</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;">
       <div id="page-dots" class="page-dots"></div>
       <span id="page-label" class="page-label"></span>
     </div>
-    <a href="tech-stack.html" id="btn-next" class="nav-btn">Tech Stack &#8594;</a>
+    <a href="tech-stack.html" id="btn-next" class="nav-btn disabled">Tech Stack →</a>
   </div>
 </footer>
 
